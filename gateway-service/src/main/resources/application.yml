@@ -1,0 +1,30 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      default-filters:
+        - TokenRelay  # 클라이언트가 보낸 인증 토큰(JWT)을 낚아채서, 뒤단에 있는 마이크로서비스(product-service, admin-service)에게 그대로 전달(Relay)합니다.
+      routes:
+        - id: product-route
+          uri: lb://product-service
+          predicates:
+            - Path=/products/**
+        - id: admin-route
+          uri: lb://admin-service
+          predicates:
+            - Path=/admin/**
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/msa-shop
+          jwk-set-uri: http://localhost:8080/realms/msa-shop/protocol/openid-connect/certs
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

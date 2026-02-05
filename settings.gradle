@@ -1,0 +1,6 @@
+rootProject.name = 'keycloak-project'
+
+include 'admin-service'
+include 'discovery-service'
+include 'gateway-service'
+include 'product-service'
